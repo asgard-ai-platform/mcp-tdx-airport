@@ -237,7 +237,7 @@ def get_ocean_condition(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得海運海象資料。"""
-    return api_get("/v2/Ship/OceanCondition", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v3/Ship/OceanCondition", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -250,4 +250,4 @@ def get_ship_port(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得航運港口資料。"""
-    return api_get("/v2/Ship/Port", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v3/Ship/Port", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)

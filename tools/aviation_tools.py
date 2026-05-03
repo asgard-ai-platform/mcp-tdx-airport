@@ -17,8 +17,8 @@ from tools.base_tool import api_get
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
 def get_air_fids(
-    scope: str = Field(default="domestic", description="domestic 或 international"),
-    airport_id: Optional[str] = Field(default=None, description="機場IATA代碼 (e.g. TPE, KHH)"),
+    airport_id: str = Field(description="機場IATA代碼 (e.g. TPE, KHH, TSA, RMQ, TNN, KNH)"),
+    direction: str = Field(default="departure", description="departure 或 arrival"),
     top: Optional[int] = Field(default=None, description="限制回傳筆數"),
     skip: Optional[int] = Field(default=None, description="跳過前N筆"),
     select: Optional[str] = Field(default=None, description="挑選欄位"),
@@ -26,11 +26,9 @@ def get_air_fids(
     orderby: Optional[str] = Field(default=None, description="OData $orderby"),
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
-    """取得航班即時看板(FIDS)。scope: domestic/international。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    path = f"/v2/Air/FIDS/{seg}"
-    if airport_id:
-        path += f"/Airport/{airport_id}"
+    """取得航班即時看板(FIDS)。必須指定 airport_id（機場IATA代碼）與 direction（departure/arrival）。"""
+    seg = "Departure" if direction.lower() == "departure" else "Arrival"
+    path = f"/v2/Air/FIDS/{seg}/Airport/{airport_id}"
     return api_get(path, service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
@@ -44,9 +42,8 @@ def get_air_route(
     orderby: Optional[str] = Field(default=None, description="OData $orderby"),
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
-    """取得航空航線資料。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    return api_get(f"/v2/Air/Route/{seg}", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    """取得航空航線資料。scope 參數可傳 'domestic'/'international' 用於說明，實際以 filter_expr 過濾。"""
+    return api_get("/v2/Air/Route", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -60,8 +57,7 @@ def get_air_shape(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得航空航線線型。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    return api_get(f"/v2/Air/Shape/{seg}", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v2/Air/Shape", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -90,8 +86,7 @@ def get_air_daily_schedule(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得航空每日班表。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    return api_get(f"/v2/Air/DailySchedule/{seg}", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v2/Air/DailySchedule", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -105,8 +100,7 @@ def get_air_airline(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得航空公司資料。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    return api_get(f"/v2/Air/Airline/{seg}", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v2/Air/Airline", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -120,8 +114,7 @@ def get_air_airport(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得機場資料。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    return api_get(f"/v2/Air/Airport/{seg}", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v2/Air/Airport", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
@@ -148,8 +141,7 @@ def get_air_od_daily_demand(
     service: str = Field(default="basic", description="服務層級"),
 ) -> dict:
     """取得航空OD每日運量。"""
-    seg = "Domestic" if scope == "domestic" else "International"
-    return api_get(f"/v2/Air/ODDailyDemand/{seg}", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
+    return api_get("/v2/Air/ODDailyDemand", service=service, top=top, skip=skip, select=select, filter_expr=filter_expr, orderby=orderby)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
