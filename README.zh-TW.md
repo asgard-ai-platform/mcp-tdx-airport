@@ -26,7 +26,7 @@
 ### 安裝
 
 ```bash
-pip install git+https://github.com/asgard-ai-platform/mcp-tdx-airport.git
+pip install mcp-tdx-airport
 ```
 
 或 clone 後在本機安裝：
@@ -74,7 +74,7 @@ claude mcp add --transport stdio tdx-airport -e TDX_CLIENT_ID=your_client_id -e 
   "mcpServers": {
     "tdx-airport": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tdx-airport.git", "mcp-tdx-airport"],
+      "args": ["mcp-tdx-airport"],
       "env": {
         "TDX_CLIENT_ID": "your_client_id",
         "TDX_CLIENT_SECRET": "your_client_secret"
